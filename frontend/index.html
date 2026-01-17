@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Management App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Book Management</h1>
+    <nav>
+      <button id="loginBtn">Login</button>
+      <button id="registerBtn">Register</button>
+      <button id="profileBtn" style="display:none;">Profile</button>
+      <button id="logoutBtn" style="display:none;">Logout</button>
+      <button id="deleteAll" style="display:none;">Delete All</button>
+    </nav>
+  </header>
+
+  <section id="authSection">
+    <!-- Login/Register forms here -->
+    <form id="loginForm" style="display:none;">
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <form id="registerForm" style="display:none;">
+      <input type="text" id="regUsername" placeholder="Username" required>
+      <input type="email" id="regEmail" placeholder="Email" required>
+      <input type="password" id="regPassword" placeholder="Password" required>
+      <select id="regRole">
+        <option value="user">User</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <section id="bookSection" style="display:none;">
+    <h2>Books</h2>
+    <input type="text" id="searchInput" placeholder="Search by name">
+    <button id="searchBtn">Search</button>
+    <form id="addBookForm" style="display:none;"> <!-- Admin only -->
+      <input type="text" id="bookName" placeholder="Book Name" required>
+      <input type="text" id="bookAuthor" placeholder="Author" required>
+      <button type="submit">Add Book</button>
+      <button id="deleteAllBtn" style="background: #dc3545; color: white; padding: 10px; margin: 10px 0;">
+      Delete All Books (Admin Only)
+      </button>
+    </form>
+    <ul id="bookList"></ul>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
